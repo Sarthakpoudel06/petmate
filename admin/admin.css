@@ -1,0 +1,112 @@
+/* Admin global styles override */
+:root {
+  --admin-accent: #a556f4ff; /* sky-500 */
+}
+
+/* Typography and layout tweaks */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Sidebar */
+/* Sidebar container */
+aside {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  backdrop-filter: saturate(120%) blur(2px);
+  box-shadow: inset -1px 0 0 #e5e7eb;
+}
+
+/* Sidebar navigation links */
+aside nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #0f172a; /* slate-900 */
+  transition: background-color 150ms ease, color 150ms ease, transform 120ms ease;
+}
+aside nav a:hover {
+  background: rgba(14,165,233,0.08);
+  color: var(--admin-accent);
+}
+/* Active nav link (existing pages mark active with font-bold) */
+nav a.font-bold,
+nav a.active {
+  background: linear-gradient(180deg, rgba(14,165,233,0.12), rgba(14,165,233,0.10));
+  color: var(--admin-accent);
+  border-radius: 10px;
+  font-weight: 700;
+  box-shadow: 0 1px 0 rgba(14,165,233,0.10) inset;
+}
+
+/* Sidebar header spacing */
+aside > a, /* brand link */
+aside .brand {
+  margin-bottom: 1rem;
+}
+
+/* Compact separators */
+aside .separator { height: 1px; background: #e5e7eb; margin: 10px 0; }
+
+/* Tables */
+.table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.table thead th { position: sticky; top: 0; background: #f8fafc; }
+.table tbody tr:hover { background: rgba(2,6,23,0.02); }
+.table th, .table td { padding: 12px 14px; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 10px; font-weight: 600; }
+.btn-primary { background: var(--admin-accent); color: #fff; }
+.btn-primary:hover { filter: brightness(0.95); }
+.btn-ghost { background: #fff; border: 1px solid #e5e7eb; }
+
+/* Badges */
+.badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 9999px; font-size: 12px; font-weight: 600; }
+.badge-green { background: #dcfce7; color: #166534; }
+.badge-yellow { background: #fef9c3; color: #854d0e; }
+.badge-red { background: #fee2e2; color: #991b1b; }
+.badge-blue { background: #dbeafe; color: #1e3a8a; }
+
+/* Cards */
+.card { border: 1px solid #e5e7eb; border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+
+/* Alerts (to complement render_alert) */
+.alert { border-radius: 10px; padding: 10px 12px; display: flex; gap: 8px; align-items: flex-start; }
+
+/* Forms */
+input[type="text"], input[type="number"], select { height: 42px; }
+
+/* Utilities */
+.sticky-header { position: sticky; top: 64px; z-index: 10; }
+
+/* Subtle card hover for admin grids */
+.card:hover { box-shadow: 0 4px 10px rgba(2,6,23,0.05); transform: translateY(-1px); transition: all 150ms ease; }
+
+/* Logout button styling (without changing markup) */
+aside .mt-auto a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ef4444; /* red-500 */
+  color: #fff !important;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  transition: filter 120ms ease, transform 120ms ease;
+}
+aside .mt-auto a:hover {
+  filter: brightness(0.95);
+}
+/* Add icon via pseudo-element (Material Symbols) */
+aside .mt-auto a::before {
+  font-family: 'Material Symbols Outlined';
+  font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+  content: 'logout';
+  font-size: 20px;
+  line-height: 1;
+}
